@@ -1,0 +1,10 @@
+{
+  "name": "HealAura AI Plus",
+  "short_name": "HealAura",
+  "description": "An adaptive offline health companion.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "icons": []
+}

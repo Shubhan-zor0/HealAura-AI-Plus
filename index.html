@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <meta name="description" content="HealAura AI Plus — an adaptive offline health companion.">
+  <title>HealAura AI Plus</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="features.js" defer></script>
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="topbar">
+      <button id="menu-button" class="icon-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="status">
+        <span id="clock">19:00</span>
+        <span class="day">Sun, Dec 27</span>
+      </div>
+      <div class="top-actions">
+        <button id="theme-button" class="icon-button" type="button" aria-label="Toggle contrast">◐</button>
+        <button id="menu-more" class="icon-button" type="button" aria-label="More options">⋮</button>
+      </div>
+    </header>
+
+    <aside id="side-menu" class="side-menu" aria-hidden="true">
+      <div class="side-menu-head">
+        <strong>HealAura</strong>
+        <button id="close-menu" type="button" aria-label="Close menu">×</button>
+      </div>
+      <button type="button" data-command="history">Recent questions</button>
+      <button type="button" data-command="clear">Clear session</button>
+      <button type="button" data-action="units">Unit converter</button>
+      <button type="button" data-action="check">Symptom check-in</button>
+      <button type="button" data-action="shortcuts">Keyboard shortcuts</button>
+    </aside>
+    <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+
+    <section class="hero" aria-labelledby="app-title">
+      <div class="hero-copy">
+        <h1 id="app-title">HealAura <em>PLUS</em></h1>
+        <p>INTELLIGENT OFFLINE HEALTH COMPANION</p>
+      </div>
+      <div class="hero-badge"><span></span> OFFLINE</div>
+    </section>
+
+    <section class="module-grid" aria-label="HealAura modules">
+      <button class="module-card" type="button" data-prompt="Tell me about healthy hydration">
+        <span class="module-icon" aria-hidden="true">◎</span>
+        <strong>AI Health Guide</strong>
+        <small>Ask health questions</small>
+      </button>
+      <button class="module-card" type="button" data-prompt="Give me general first aid steps">
+        <span class="module-icon" aria-hidden="true">♡</span>
+        <strong>First Aid</strong>
+        <small>Safety education</small>
+      </button>
+      <button class="module-card" type="button" data-action="library">
+        <span class="module-icon" aria-hidden="true">▣</span>
+        <strong>Health Library</strong>
+        <small id="topic-count">50+ topics</small>
+      </button>
+      <button class="module-card" type="button" data-action="medicine">
+        <span class="module-icon" aria-hidden="true">⌁</span>
+        <strong>Medicine Centre</strong>
+        <small>Safe medicine facts</small>
+      </button>
+      <button class="module-card" type="button" data-prompt="Explain human anatomy">
+        <span class="module-icon" aria-hidden="true">⌗</span>
+        <strong>Body Explorer</strong>
+        <small>Learn anatomy</small>
+      </button>
+      <button class="module-card" type="button" data-prompt="Dubai emergency contacts">
+        <span class="module-icon emergency" aria-hidden="true">◉</span>
+        <strong>Emergency Centre</strong>
+        <small>Urgency guidance</small>
+      </button>
+      <button class="module-card" type="button" data-prompt="Give me a health quiz">
+        <span class="module-icon" aria-hidden="true">♙</span>
+        <strong>Health Academy</strong>
+        <small>Quizzes and learning</small>
+      </button>
+      <button class="module-card" type="button" data-prompt="Dubai health and travel advice">
+        <span class="module-icon" aria-hidden="true">☀</span>
+        <strong>Dubai Health</strong>
+        <small>Regional guidance</small>
+      </button>
+    </section>
+
+    <section id="topic-browser" class="topic-browser" aria-label="Health topic browser" hidden>
+      <div class="topic-browser-head">
+        <div><h2>Health Library</h2><p>Search with exact terms or misspellings.</p></div>
+        <button id="close-topics" type="button" aria-label="Close topic browser">×</button>
+      </div>
+      <input id="topic-search" type="search" autocomplete="off" placeholder="Search or describe a topic…">
+      <div id="topic-results" class="topic-results"></div>
+      <p id="topic-empty" hidden>No topic found.</p>
+    </section>
+
+    <section id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text">
+      <article class="message assistant-message">
+        <div class="message-label">HEALAURA</div>
+        <div class="bubble">Marhaba! I’m ready to help with general health information. Ask me anything or open a module above.</div>
+      </article>
+    </section>
+
+    <form id="chat-form" class="composer">
+      <button id="attachment-button" class="plus-button" type="button" aria-label="Open quick tools">+</button>
+      <label class="visually-hidden" for="question">Your question</label>
+      <input id="question" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Reply to HealAura" required>
+      <button id="clear-input" class="clear-input" type="button" aria-label="Clear input" hidden>×</button>
+      <button id="voice-button" class="voice-button" type="button" aria-label="Start voice input">◉</button>
+      <button class="send-button" type="submit" aria-label="Send question">➤</button>
+    </form>
+  </main>
+
+  <div id="tool-panel" class="tool-panel" role="dialog" aria-modal="true" aria-labelledby="tool-title" hidden>
+    <button id="close-tool" class="tool-close" type="button" aria-label="Close">×</button>
+    <div id="tool-content"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
